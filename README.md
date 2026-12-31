@@ -36,7 +36,7 @@ tags:
 ---
 
 ### 📋 Staging Note
-This fork is actively being staged to connect `8b-is`'s zero-float (`FP_OPS = 0`), Base-243 ternary compression runtime with the white-box mechanistic interpretability and falsification gates from `santa-mech-interp`. The standalone companion repository referenced in the experimental PDF is queued for creation—see below for the planned integration architecture.
+This fork is actively being staged given it is 5am and I am sleepy 😴. To connect `8b-is`'s zero-float (`FP_OPS = 0`), Base-243 ternary compression runtime with the white-box mechanistic interpretability and falsification gates from `santa-mech-interp`. The standalone companion repository referenced in the experimental PDF is queued for creation—see below for the planned integration architecture.
 
 ---
 
