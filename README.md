@@ -27,6 +27,36 @@ tags:
 - on-device
 ---
 
+
+# 🔬⚖️ tinyasr-spqt-pq — Mechanistic & Simplex Auditing Fork
+
+> **Status: 🚧 Staged Research Fork (`v0.1.0-staging`)**  
+> **Upstream Base:** [`8b-is/tinyasr-spqt-pq`](https://github.com) · **Companion Audit Lab:** [`Borealiscodes/santa-mech-interp`](https://github.com) *(bridging repository & experimental PDF write-up currently being staged)*
+
+---
+
+### 📋 Staging Note
+This fork is actively being staged to connect `8b-is`'s zero-float (`FP_OPS = 0`), Base-243 ternary compression runtime with the white-box mechanistic interpretability and falsification gates from `santa-mech-interp`. The standalone companion repository referenced in the experimental PDF is queued for creation—see below for the planned integration architecture.
+
+---
+
+### 🎯 Research Objective
+This fork extends `8b-is`'s zero-float (`FP_OPS = 0`), Base-243 ternary compression stack (`SPQT` / `2P-Phoenix-2`, `PQTA01`) with white-box mechanistic interpretability probes to test a core edge-AI hypothesis:
+
+> **Does Hessian-compensated ternary quantization with exact $p/q$ rational scaling preserve internal decision geometry and prevent the positional slot collapse (`Slot-B` bias) and activation drift observed in standard dynamic `INT8` quantization?**
+
+### 🧪 Planned Auditing & CI Falsification Gates
+Building on `8b-is`'s deterministic `CRC32` and exhaustive `0..=242` Base-243 verification, this fork stages automated pass/fail circuit gates:
+
+- **Gate M1 — Representation & Circuit Fidelity:** Measures layer-wise cosine similarity, terminal exit-twist drift ($\Delta\theta$), and mid-pass activation patching recovery against the `FP32` baseline.
+- **Gate M2 — Simplex Invariance (`Aitchison clr`):** Evaluates centered log-ratio (`clr`) output margins across permuted candidate/token slots to verify that `2P-Phoenix-2` (`3.20 bpw`) avoids `INT8`-style rounding collapse.
+- **Gate M3 — Fused Kernel Edge Latency:** Benchmarks native zero-float integer/ternary `matvec` execution against strict real-time edge CPU ceilings.
+
+### 📜 Upstream Attribution
+All core `#![no_std]` Rust crates (`tinyasr-pq-augment`), `PQ-VAD`, `QuantTern` prosody routines, and `PQTA01` compression tools originate from **[`8b-is/tinyasr-spqt-pq`](https://github.com)** (Apache-2.0), derived from **[`TelegramMessenger/TinyASR`](https://github.com)** (Apache-2.0). Mechanistic auditing methodology is adapted from **[`Borealiscodes/santa-mech-interp`](https://github.com)** (MIT).
+
+---
+
 # `eightb/tinyasr-spqt-pq` — TinyASR-SPQT-PQ (`en-es-it-pt`)
 
 **Source Code:** [git.8s.is/8b-is/tinyasr-spqt-pq](https://git.8s.is/8b-is/tinyasr-spqt-pq) (canonical) · [github.com/8b-is/tinyasr-spqt-pq](https://github.com/8b-is/tinyasr-spqt-pq) (mirror) · **Weights & Model Card:** [huggingface.co/eightb/tinyasr-spqt-pq](https://huggingface.co/eightb/tinyasr-spqt-pq)
